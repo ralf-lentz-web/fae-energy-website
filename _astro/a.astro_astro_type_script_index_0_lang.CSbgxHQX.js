@@ -1,0 +1,1 @@
+import{c as e,l as t,r as n,t as r,u as i}from"./scroll.BYJ0Nz1E.js";if(!e()){let e=Array.from(document.querySelectorAll(`[data-zaehler]`));r(()=>e.forEach(e=>{let r=t(.02,.2,n(e));e.querySelectorAll(`[data-zahl]`).forEach((e,n)=>{e.textContent=i(e.dataset.zahl,t(n*.08,1,r))})}))}

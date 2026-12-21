@@ -1,0 +1,1 @@
+(function(){self.onmessage=async e=>{let{film:t,nr:n,lauf:r,url:i}=e.data;try{let e=await fetch(i);if(!e.ok)throw Error(String(e.status));let a=await createImageBitmap(await e.blob());self.postMessage({film:t,nr:n,lauf:r,bild:a},[a])}catch{self.postMessage({film:t,nr:n,lauf:r,bild:null})}}})();
