@@ -12,6 +12,9 @@
       const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: enc.encode(SALZ), iterations: RUNDEN }, key, 256);
       if (hex(bits) === PRUEF) {
         try { localStorage.setItem(SCHLUESSEL, JSON.stringify({ p: PRUEF, bis: Date.now() + TAGE * 864e5 })); } catch {}
+        // Vorlader vor dem ersten Seitenaufruf anmelden, dann holt er die Filmbilder schon beim ersten Besuch voraus
+        try { if ("serviceWorker" in navigator) { await navigator.serviceWorker.register(PRE + "/vorlader.js", { scope: PRE + "/" });
+          await Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(r, 3000))]); } } catch {}
         location.replace(ziel); return;
       }
       fehler.textContent = "Das Passwort stimmt nicht."; feld.select();
